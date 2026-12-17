@@ -4,7 +4,7 @@ on:
 
 jobs:
   Building:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
     - name: 🔄 Checkout Code
@@ -15,7 +15,7 @@ jobs:
         sudo timedatectl set-timezone Asia/Jakarta
         sudo apt-get update
         sudo apt-get install -y \
-          clang-18 lld-18 llvm-18 \
+          clang lld llvm \
           gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi \
           ccache bc bison flex libssl-dev libelf-dev \
           zip unzip git
