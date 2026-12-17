@@ -12,8 +12,8 @@ function compile()
 
     mkdir -p out
 
-    make LLVM=-18 O=out ARCH=arm64 LLVM_IAS=1 CROSS_COMPILE="aarch64-linux-gnu-" vendor/trinket-perf_defconfig vendor/xiaomi-trinket.config vendor/ksu.config vendor/ginkgo.config
-    make -j$(nproc --all) LLVM=-18 O=out ARCH=arm64 LLVM_IAS=1 \
+    make LLVM=1 O=out ARCH=arm64 LLVM_IAS=1 CROSS_COMPILE="aarch64-linux-gnu-" vendor/trinket-perf_defconfig vendor/xiaomi-trinket.config vendor/ksu.config vendor/ginkgo.config
+    make -j$(nproc --all) LLVM=1 O=out ARCH=arm64 LLVM_IAS=1 \
         CROSS_COMPILE="aarch64-linux-gnu-" \
         CROSS_COMPILE_ARM32="arm-linux-gnueabi-" \
         HOSTLDFLAGS="-no-pie" \
