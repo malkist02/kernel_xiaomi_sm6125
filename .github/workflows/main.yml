@@ -43,7 +43,7 @@ jobs:
     - name: 🛠️ Compile kernel
       run: |
         export CCACHE_DIR=~/.ccache
-        export PATH="/usr/lib/llvm-18/bin:$PATH"
+        export PATH="/usr/lib/llvm/bin:$PATH"
         chmod +x build.sh
         ./build.sh
 
