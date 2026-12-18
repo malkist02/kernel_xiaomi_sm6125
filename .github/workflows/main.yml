@@ -13,6 +13,7 @@ jobs:
     - name: ⚙️ Install dependencies
       run: |
         sudo apt-get update -qq
+        sudo apt install -y aria2
         sudo apt-get install -y --no-install-recommends python3-pip git zip unzip gcc g++ make ninja-build file bc bison flex libfl-dev libssl-dev libelf-dev wget build-essential python3-dev python3-setuptools rsync ccache llvm-dev libncurses6 libfdt-dev binwalk gcc-arm-linux-gnueabi gcc-aarch64-linux-gnu lld llvm g++-aarch64-linux-gnu
         aria2c -q https://raw.githubusercontent.com/Homebrew/install/master/uninstall.sh && NONINTERACTIVE=1 bash ./uninstall.sh -f -q
         
@@ -29,7 +30,7 @@ jobs:
 
     - name: ⚙️ Donloading Clang
       run: |
-          wget https://github.com/greenforce-project/greenforce_clang/releases/download/20261017/gf-clang-24.0.0-20261017.tar.gz -O clang.tar.gz
+          aria2c https://github.com/greenforce-project/greenforce_clang/releases/download/20261017/gf-clang-24.0.0-20261017.tar.gz -O clang.tar.gz
           mkdir -p clang && tar -xf clang.tar.gz -C clang   
           echo "CLANG_PATH=$GITHUB_WORKSPACE/clang" >> $GITHUB_ENV
           
