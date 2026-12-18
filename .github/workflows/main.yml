@@ -15,35 +15,35 @@ jobs:
         sudo timedatectl set-timezone Asia/Jakarta
         sudo apt-get update -y && sudo apt-get install dialog bash sed wget git curl zip tar jq expect make cmake automake autoconf gcc binutils bison perl gperf gawk flex bc python3 zstd openssl unzip cpio bc bison build-essential ccache libsdl1.2-dev libstdc++6 lzop pngcrush schedtool squashfs-tools xsltproc zlib1g-dev libncurses5-dev bzip2 git gcc g++ libssl-dev gcc-aarch64-linux-gnu gcc-arm-linux-gnueabihf gcc-arm-linux-gnueabi dos2unix kmod -y
         # Clang and co
-        sudo apt-get install clang-24 clang-tools-24 clang-24-doc libclang-common-24-dev libclang-24-dev libclang1-24 clang-format-24 python3-clang-24 clangd-24 clang-tidy-24
+        sudo apt-get install clang clang-tools clang-doc libclang-common-dev libclang-dev libclang1 clang-format python3-clang clangd clang-tidy
         # compiler-rt
-        sudo apt-get install libclang-rt-24-dev
+        sudo apt-get install libclang-rt-dev
         # polly
-        sudo apt-get install libpolly-24-dev
+        sudo apt-get install libpolly-dev
         # libfuzzer
-        sudo apt-get install libfuzzer-24-dev
+        sudo apt-get install libfuzzer-dev
         # lldb
-        sudo apt-get install lldb-24
+        sudo apt-get install lldb
         # lld (linker)
-        sudo apt-get install lld-24
+        sudo apt-get install lld
         # libc++
-        sudo apt-get install libc++-24-dev libc++abi-24-dev
+        sudo apt-get install libc++-dev libc++abi-dev
         # OpenMP
-        sudo apt-get install libomp-24-dev
+        sudo apt-get install libomp-dev
         # libclc
-        sudo apt-get install libclc-24-dev
+        sudo apt-get install libclc-dev
         # libunwind
-        sudo apt-get install libunwind-24-dev
+        sudo apt-get install libunwind-dev
         # mlir
-        sudo apt-get install libmlir-24-dev mlir-24-tools
+        sudo apt-get install libmlir-dev mlir-tools
         # bolt
-        sudo apt-get install libbolt-24-dev bolt-24
+        sudo apt-get install libbolt-dev bolt
         # flang
         sudo apt-get install flang-24
         # wasm support
-        sudo apt-get install libclang-rt-24-dev-wasm32 libclang-rt-24-dev-wasm64 libc++-24-dev-wasm32 libc++abi-24-dev-wasm32
+        sudo apt-get install libclang-rt-dev-wasm32 libclang-rt-dev-wasm64 libc++-dev-wasm32 libc++abi-dev-wasm32
         # LLVM libc
-        sudo apt-get install libllvmlibc-24-dev
+        sudo apt-get install libllvmlibc-dev
         
         aria2c -q https://raw.githubusercontent.com/Homebrew/install/master/uninstall.sh && NONINTERACTIVE=1 bash ./uninstall.sh -f -q
         if [ -f /bin/swapon ]; then
