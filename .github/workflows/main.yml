@@ -65,7 +65,7 @@ jobs:
     - name: Upload Flashable zip
       uses: actions/upload-artifact@v4
       with:
-           name: Teletubies-KSU-ginkgo-${{ env.BUILD_TIME }}
+           name: AnjaniLaurens-${{ env.BUILD_TIME }}
            path: AnyKernel3/*
            
     - name: Send to Telegram
