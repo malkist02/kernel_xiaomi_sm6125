@@ -14,10 +14,40 @@ jobs:
       run: |
         sudo timedatectl set-timezone Asia/Jakarta
         sudo apt-get update -y && sudo apt-get install dialog bash sed wget git curl zip tar jq expect make cmake automake autoconf llvm lld lldb clang gcc binutils bison perl gperf gawk flex bc python3 zstd openssl unzip cpio bc bison build-essential ccache libsdl1.2-dev libstdc++6 lzop pngcrush schedtool squashfs-tools xsltproc zlib1g-dev libncurses5-dev bzip2 git gcc g++ libssl-dev gcc-aarch64-linux-gnu gcc-arm-linux-gnueabihf gcc-arm-linux-gnueabi dos2unix kmod -y
-        aria2c -q https://raw.githubusercontent.com/Homebrew/install/master/uninstall.sh && NONINTERACTIVE=1 bash ./uninstall.sh -f -q
-        deb http://apt.llvm.org/resolute/ llvm-toolchain-resolute-23 main
-        deb-src http://apt.llvm.org/resolute/ llvm-toolchain-resolute-23 main
+        # LLVM
+        apt-get install libllvm-24-ocaml-dev libllvm24 llvm-24 llvm-24-dev llvm-24-doc llvm-24-examples llvm-24-runtime
+        # Clang and co
+        apt-get install clang-24 clang-tools-24 clang-24-doc libclang-common-24-dev libclang-24-dev libclang1-24 clang-format-24 python3-clang-24 clangd-24 clang-tidy-24
+        # compiler-rt
+        apt-get install libclang-rt-24-dev
+        # polly
+        apt-get install libpolly-24-dev
+        # libfuzzer
+        apt-get install libfuzzer-24-dev
+        # lldb
+        apt-get install lldb-24
+        # lld (linker)
+        apt-get install lld-24
+        # libc++
+        apt-get install libc++-24-dev libc++abi-24-dev
+        # OpenMP
+        apt-get install libomp-24-dev
+        # libclc
+        apt-get install libclc-24-dev
+        # libunwind
+        apt-get install libunwind-24-dev
+        # mlir
+        apt-get install libmlir-24-dev mlir-24-tools
+        # bolt
+        apt-get install libbolt-24-dev bolt-24
+        # flang
+        apt-get install flang-24
+        # wasm support
+        apt-get install libclang-rt-24-dev-wasm32 libclang-rt-24-dev-wasm64 libc++-24-dev-wasm32 libc++abi-24-dev-wasm32
+        # LLVM libc
+        apt-get install libllvmlibc-24-dev
         
+        aria2c -q https://raw.githubusercontent.com/Homebrew/install/master/uninstall.sh && NONINTERACTIVE=1 bash ./uninstall.sh -f -q
         if [ -f /bin/swapon ]; then
              export SWAP_FILE=$(swapon --show=NAME | tail -n 1)
              sudo swapoff $SWAP_FILE
