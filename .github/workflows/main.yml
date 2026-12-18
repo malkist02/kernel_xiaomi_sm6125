@@ -56,7 +56,7 @@ jobs:
     - name: 📤 Upload Flashable zip
       uses: actions/upload-artifact@v4
       with:
-           name: Teletubies-KSU-ginkgo-${{ env.BUILD_TIME }}
+           name: 4.14.357-$DEVICE-${{ env.BUILD_TIME }}
            path: AnyKernel3/*
            
     - name: 📦 Send to Telegram
@@ -64,6 +64,6 @@ jobs:
           curl -X POST "https://api.telegram.org/bot8691384652:AAHbKtOpbMp-Kc9JvKyil4aPsMfo5hdA-F8/sendDocument" \
           -F chat_id=-5173179904 \
           -F message_thread_id=120979 \
-          -F document=@"Teletubies-KSU-ginkgo-${{ env.BUILD_TIME }}.zip" \
+          -F document=@"4.14.357-$DEVICE-${{ env.BUILD_TIME }}.zip" \
           -F caption=" Last Version is Cumming "
         
