@@ -26,7 +26,12 @@ jobs:
              sudo swapon $SWAP_FILE
              unset SWAP_FILE
         fi
-        
+
+    - name: ⚙️ Donloading Clang
+      run: |
+          wget https://github.com/greenforce-project/greenforce_clang/releases/download/20261017/gf-clang-24.0.0-20261017.tar.gz -O clang.tar.gz
+          mkdir -p clang && tar -xf clang.tar.gz -C clang
+          
     - name: 🗃️ Cache ccache
       uses: actions/cache@v4
       with:
