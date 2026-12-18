@@ -2,8 +2,8 @@
 ZIPNAME="Yoru-Ginkgo-$(TZ=Asia/Jakarta date +"%Y%m%d-%H%M").zip"
 
 # ===== TELEGRAM CONFIG =====
-BOT_TOKEN="8338188311:AAFgWEjptCCroGaaYd9oSLgGMNeu_D0pip0"
-CHAT_ID="-1002001516627"
+BOT_TOKEN="8691384652:AAHbKtOpbMp-Kc9JvKyil4aPsMfo5hdA-F8"
+CHAT_ID="-5173179904"
 API_URL="https://api.telegram.org/bot${BOT_TOKEN}"
 
 tg_msg() {
