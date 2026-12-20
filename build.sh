@@ -6,6 +6,19 @@ function compile()
     export LC_ALL=C && export USE_CCACHE=1
     ccache -M 100G
     export ARCH=arm64
+    export LD=ld.lld
+    export LLVM_AR=llvm-ar
+    export LLVM_NM=llvm-nm
+    export LLVM_OBJCOPY=llvm-objcopy
+    export LLVM_OBJDUMP=llvm-objdump
+    export LLVM_RANLIB=llvm-ranlib
+
+export LTO_CACHE_DIR="$PWD/out/lto-cache"
+mkdir -p "$LTO_CACHE_DIR"
+
+export LDFLAGS="-Wl,--O2 -Wl,--icf=all -Wl,--no-keep-memory \
+    -Wl,--plugin-opt=cache-dir=$LTO_CACHE_DIR \
+    -Wl,--plugin-opt=cache-policy=cache"
 
     mkdir -p out
 
