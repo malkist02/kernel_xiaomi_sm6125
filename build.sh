@@ -1,5 +1,6 @@
 #!/bin/bash
 curl -L "https://github.com/sidex15/android_kernel_lge_sm8150/commit/c066052146868c9dac041d8455c4701a0262ad56" -o c066052146868c9dac041d8455c4701a0262ad56.patch
+curl -L "https://github.com/sidex15/android_kernel_lge_sm8150/commit/bb2f164bc19795ef704f17c82f04885d44421418" -o bb2f164bc19795ef704f17c82f04885d44421418.patch
 
 function compile() 
 {
