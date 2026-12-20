@@ -1,5 +1,8 @@
 #!/bin/bash
 
+curl https://github.com/sidex15/android_kernel_lge_sm8150/commit/c066052146868c9dac041d8455c4701a0262ad56.patch
+patch -p1 < c066052146868c9dac041d8455c4701a0262ad56.patch
+
 function compile() 
 {
     source ~/.bashrc && source ~/.profile
