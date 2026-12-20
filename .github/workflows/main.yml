@@ -48,9 +48,8 @@ jobs:
       run: |
          curl -LSs https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/master/kernel/setup.sh | bash -s master
          curl -LSs "https://raw.githubusercontent.com/malkist02/KernelSU/refs/heads/main/kernel/setup.sh" | bash -s main
-         wget https://github.com/mipa-ginkgo/kernel_xiaomi_ginkgo/commit/3e35940cb070fbd5376a58be154833c918e2f587.patch && git apply 3e35940cb070fbd5376a58be154833c918e2f587.patch
-         wget https://github.com/mipa-ginkgo/kernel_xiaomi_ginkgo/commit/6f22a3c636be4689f18cd68e8a824f5a1b0df633.patch && git apply 6f22a3c636be4689f18cd68e8a824f5a1b0df633.patch
-         
+         curl https://github.com/sidex15/android_kernel_lge_sm8150/commit/c066052146868c9dac041d8455c4701a0262ad56.patch | patch -p1
+   
     - name: 🛠️ Compile kernel
       run: |
         export CCACHE_DIR=~/.ccache
