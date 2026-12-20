@@ -48,7 +48,8 @@ jobs:
       run: |
          curl -LSs https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/master/kernel/setup.sh | bash -s master
          curl -LSs "https://raw.githubusercontent.com/malkist02/KernelSU/refs/heads/main/kernel/setup.sh" | bash -s main
-         curl https://github.com/sidex15/android_kernel_lge_sm8150/commit/c066052146868c9dac041d8455c4701a0262ad56.patch | patch -p1
+         curl https://github.com/sidex15/android_kernel_lge_sm8150/commit/c066052146868c9dac041d8455c4701a0262ad56.patch
+         patch -p1 < c066052146868c9dac041d8455c4701a0262ad56.patch
    
     - name: 🛠️ Compile kernel
       run: |
