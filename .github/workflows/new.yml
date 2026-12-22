@@ -1,4 +1,4 @@
-name: Build Llvm
+name: Build kernel Bakasu
 on:
   workflow_dispatch:
 
@@ -9,12 +9,6 @@ jobs:
     steps:
     - name: 🔄 Checkout Code
       uses: actions/checkout@v5
-    - name: Restore Slim LLVM
-      id: slim-llvm-cache
-      uses: actions/cache@v6
-      with:
-       path: ~/build_toolchain/llvm-23.1.8-x86_64.tar.xz
-       key: llvm-23.1.8-x86_64
 
     - name: ⚙️ Install dependencies
       run: |
@@ -36,9 +30,10 @@ jobs:
 
     - name: ⚙️ Donloading Clang
       run: |
-          aria2c https://mirrors.edge.kernel.org/pub/tools/llvm/files/llvm-23.1.8-x86_64.tar.xz
-          mkdir -p clang && tar -xJf llvm-23.1.8-x86_64.tar.xz -C clang   
+          wget https://github.com/greenforce-project/greenforce_clang/releases/download/20261017/gf-clang-24.0.0-20261017.tar.gz -O clang.tar.gz
+          mkdir -p clang && tar -xf clang.tar.gz -C clang   
           echo "CLANG_PATH=$GITHUB_WORKSPACE/clang" >> $GITHUB_ENV
+          echo "BUILD_TIME=$(TZ=Asia/Jakarta date '+%d-%m-%Y')" >> $GITHUB_ENV
           
     - name: 🗃️ Cache ccache
       uses: actions/cache@v4
@@ -52,7 +47,15 @@ jobs:
     - name: 🫟 Clone KernelSU & NoMount
       run: |
          curl -LSs https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/master/kernel/setup.sh | bash -s master
-         curl -LSs "https://raw.githubusercontent.com/malkist02/KernelSU/refs/heads/main/kernel/setup.sh" | bash -s main
+         curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/refs/heads/main/kernel/setup.sh" | bash -s main
+            echo "CONFIG_KSU=y" >> ./arch/arm64/configs/vendor/trinket-perf_defconfig
+            echo "CONFIG_KSU_MANUAL_HOOK=y" >> ./arch/arm64/configs/vendor/trinket-perf_defconfig
+            curl -LSs "https://raw.githubusercontent.com/JackA1ltman/NonGKI_Kernel_Build_2nd/refs/heads/mainline/Patches/syscall_hook_patches.sh" | bash -s
+
+            echo "CONFIG_KALLSYMS=y" >> ./arch/arm64/configs/vendor/trinket-perf_defconfig
+            echo "CONFIG_KALLSYMS_ALL=y" >> ./arch/arm64/configs/vendor/trinket-perf_defconfig
+            echo "KSU_NAME=" >> $GITHUB_ENV
+         
     - name: 🛠️ Compile kernel
       run: |
         export CCACHE_DIR=~/.ccache
@@ -65,12 +68,12 @@ jobs:
           git clone --depth=1 https://github.com/malkist01/anykernel3 -b ginkgo AnyKernel3 
           cp out/arch/arm64/boot/Image.gz AnyKernel3/Image.gz
           cd AnyKernel3
-          zip -r "../AnjaniLaurens-KSU-ginkgo-${{ env.BUILD_TIME }}.zip" *
+          zip -r "../AnjaniLaurens-BakaSU-ginkgo-${{ env.BUILD_TIME }}.zip" *
           
     - name: Upload Flashable zip
       uses: actions/upload-artifact@v4
       with:
-           name: Teletubies-KSU-ginkgo-${{ env.BUILD_TIME }}
+           name: AnjaniLaurens-BakaSU-ginkgo-${{ env.BUILD_TIME }}
            path: AnyKernel3/*
            
     - name: Send to Telegram
@@ -78,5 +81,5 @@ jobs:
           curl -X POST "https://api.telegram.org/bot8691384652:AAHbKtOpbMp-Kc9JvKyil4aPsMfo5hdA-F8/sendDocument" \
           -F chat_id=-5173179904 \
           -F message_thread_id=120979 \
-          -F document=@"AnjaniLaurens-${{ env.BUILD_TIME }}.zip" \
-          -F caption=" Last Version is Cumming "
+          -F document=@"AnjaniLaurens-BakaSU-ginkgo-${{ env.BUILD_TIME }}.zip" \
+          -F caption=" Done 🎉 "
