@@ -57,6 +57,15 @@ jobs:
          echo "CONFIG_KALLSYMS_ALL=y" >> ./arch/arm64/configs/vendor/trinket-perf_defconfig
          echo "KSU_NAME=" >> $GITHUB_ENV
          
+    - name: 🪝 Patch Kernel of SUSFS
+      uses: ./.github/workflows/patch-susfs
+
+    - name: 🔗 Patch for no-kprobe
+      uses: ./.github/workflows/patch-no-kprobe
+
+    - name: 🧰 Patch Kernel of Re:Kernel
+      uses: ./.github/workflows/patch-rekernel
+      
     - name: 🛠️ Compile kernel
       run: |
         export CCACHE_DIR=~/.ccache
