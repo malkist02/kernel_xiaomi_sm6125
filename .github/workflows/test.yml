@@ -15,7 +15,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - repo: "https://github.com/JackA1ltman/android_kernel_oneplus_sm8250_los_noksu.git"
+          - repo: "https://github.com/malkist02/kernel_xiaomi_sm6125.git"
             command: "LD=ld.lld LLVM=1 LLVM_IAS=1"
             branch: "17"
             name: "Anjani"
