@@ -60,7 +60,7 @@ jobs:
           git clone "https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9.git" -b "android12L-release" gcc-64 --depth=1
           git clone "https://android.googlesource.com/platform/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9.git" -b "android12L-release" gcc-32 --depth=1
 
-          curl -C - --progress-bar -L "https://github.com/llvm/llvm-project/releases/download/llvmorg-20.1.0/LLVM-20.1.0-Linux-X64.tar.xz" -o "clang-custom.tar.xz"
+          curl -C - --progress-bar -L "https://mirrors.edge.kernel.org/pub/tools/llvm/files/llvm-23.1.8-x86_64.tar.xz" -o "clang-custom.tar.xz"
           mkdir clang-custom
           tar -C clang-custom/ -xf clang-custom.tar.xz --strip-components 1
 
