@@ -64,20 +64,20 @@ jobs:
         chmod +x build.sh
         ./build.sh
         
-    - name: Clone Anykernel3
+    - name: 🖇️ Clone Anykernel3
       run: |
           git clone --depth=1 https://github.com/malkist01/anykernel3 -b ginkgo AnyKernel3 
           cp out/arch/arm64/boot/Image.gz AnyKernel3/Image.gz
           cd AnyKernel3
           zip -r "../AnjaniLaurens-BakaSU-ginkgo-${{ env.BUILD_TIME }}.zip" *
           
-    - name: Upload Flashable zip
+    - name: 📤 Upload Flashable zip
       uses: actions/upload-artifact@v4
       with:
            name: AnjaniLaurens-BakaSU-ginkgo-${{ env.BUILD_TIME }}
            path: AnyKernel3/*
            
-    - name: Send to Telegram
+    - name: 📦 Send to Telegram
       run: |
           curl -X POST "https://api.telegram.org/bot8691384652:AAHbKtOpbMp-Kc9JvKyil4aPsMfo5hdA-F8/sendDocument" \
           -F chat_id=-5173179904 \
