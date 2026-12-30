@@ -83,4 +83,5 @@ jobs:
           -F chat_id=-5173179904 \
           -F message_thread_id=120979 \
           -F document=@"AnjaniLaurens-BakaSU-ginkgo-${{ env.BUILD_TIME }}.zip" \
-          -F caption=" Done 🎉 "
+          -F caption=" 📦 Kernel Build Finished
+           ⏱ Time: $((SECONDS / 60))m $((SECONDS % 60))s "
